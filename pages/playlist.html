@@ -1,0 +1,638 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeloSpace — Playlist</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="25325c7f07653503===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B5CF6',
+        'on-primary': '#0A0F1F',
+        'primary-accessible': '#6D3BD7',
+        'on-primary-accessible': '#FFFFFF',
+        'primary-container': '#23005C',
+        'on-primary-container': '#E9DDFF',
+        'accent': '#22D3EE',
+        'on-accent': '#0B1020',
+        'accent-container': '#00363E',
+        'on-accent-container': '#A2EEFF',
+        'background': '#0B1020',
+        'on-background': '#FFFFFF',
+        'surface': '#0B1020',
+        'on-surface': '#FFFFFF',
+        'surface-container-low': '#101628',
+        'surface-container': '#151C2E',
+        'surface-container-high': '#1E2740',
+        'surface-container-highest': '#283250',
+        'on-surface-variant': '#A1A1AA',
+        'outline': '#414658',
+        'outline-variant': '#262E47',
+        'success': '#34D399',
+        'on-success': '#06281E',
+        'warning': '#FBBF24',
+        'on-warning': '#2C1700',
+        'error': '#FF5449',
+        'on-error': '#2A2A2A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Logo -->
+        <a href="index.html" class="inline-flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md" aria-label="MeloSpace Trang chủ">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="38" height="38" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="headerMeloGrad" x1="4" y1="6" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8B5CF6"></stop>
+                <stop offset="100%" stop-color="#22D3EE"></stop>
+              </linearGradient>
+              <linearGradient id="headerOrbitGrad" x1="0" y1="24" x2="48" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.95"></stop>
+                <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.7"></stop>
+                <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.25"></stop>
+              </linearGradient>
+            </defs>
+            <ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(-24 24 24)" stroke="url(#headerOrbitGrad)" stroke-width="2" stroke-linecap="round"></ellipse>
+            <path d="M9 28C9 19.7157 15.7157 13 24 13C30.4 13 35.86 17.01 38.02 22.66" stroke="#8B5CF6" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M26 11V29.5C26 32.8137 23.3137 35.5 20 35.5C16.6863 35.5 14 32.8137 14 29.5C14 26.1863 16.6863 23.5 20 23.5C21.21 23.5 22.33 23.86 23.27 24.48V12.5C23.27 11.4 24.1 10.5 25.2 10.5L34.5 8.5C35.3 8.33 36 8.95 36 9.77V14.2C36 14.9 35.5 15.5 34.8 15.65L26 17.5" fill="url(#headerMeloGrad)"></path>
+            <rect x="33" y="21" width="2.4" height="8" rx="1.2" fill="#22D3EE"></rect>
+            <rect x="37.5" y="18" width="2.4" height="14" rx="1.2" fill="#8B5CF6"></rect>
+            <circle cx="42" cy="14" r="2.2" fill="#22D3EE"></circle>
+          </svg>
+          <span class="font-headline text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">Melo<span class="text-accent">Space</span></span>
+        </a>
+
+        <!-- Search Bar -->
+        <div class="order-3 lg:order-2 w-full lg:w-80 xl:w-96">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="block">
+            <span class="sr-only font-label text-label-sm" data-design-text-token="label-sm">Tìm kiếm bài hát, album và nghệ sĩ</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-gutter-md pointer-events-none">search</span>
+              <input id="playlist-search" type="search" placeholder="Tìm playlist, tâm trạng..." class="w-full rounded-full bg-surface-container border border-outline-variant pl-10 pr-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none transition duration-state-change">
+            </div>
+          </label>
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="Điều hướng chính" class="order-2 lg:order-3 hidden md:block">
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex items-center gap-gutter-xs">
+            <li>
+              <a href="index.html" class="px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap transition duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Trang chủ</span>
+              </a>
+            </li>
+            <li>
+              <a href="explore.html" class="px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap transition duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Khám phá</span>
+              </a>
+            </li>
+            <li>
+              <a href="playlist.html" aria-current="page" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-accent font-label text-label-lg whitespace-nowrap">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Playlist</span>
+              </a>
+            </li>
+            <li>
+              <a href="library.html" class="px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap transition duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Thư viện</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Auth Actions -->
+        <div class="order-2 lg:order-4 flex items-center gap-gutter-sm shrink-0">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition duration-state-change ease-state-change whitespace-nowrap">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Đăng nhập</span>
+          </button>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-10 rounded-full bg-gradient-to-r from-primary to-accent text-on-primary font-label hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition duration-state-change ease-state-change whitespace-nowrap">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Đăng ký</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-xl flex flex-col gap-section">
+
+      <!-- A. BANNER PLAYLIST -->
+      <section aria-label="Banner Playlist" class="relative rounded-xl overflow-hidden border border-outline-variant bg-surface-container min-h-[280px] lg:min-h-[320px] flex items-center melo-cosmic-glow">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlDU40VgHk2Z_USGvjeKq9xKgFjXexndA8raHauVHKr2xhUCAfHG9evCyukyJwZFOiYAUyLSXteoLlNBvEFwWhJdwz_oE_gXE5tQA01-h30JGzCkJUsZd47fdxjo4k9r0TVnLDZxkQ38FkV6ylH51vP0dBj7QOWkkmbZT8-O6RNUMqmbrvbbFGjDEoaZijEMPAMNwh2XSAbNQl1hdkmedWGijXYOpuLsOAFfJN1GLyZ1Nfotv8jzl2LS_dmmYtMUw" alt="Tai nghe và đĩa nhạc vũ trụ ánh sáng tím xanh cyan" class="absolute inset-0 w-full h-full object-cover object-center" data-stitch-original-src="f339c64f81b7845c===../../images/banner_playlist_cosmic.jpg">
+        <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/90 to-surface/25" aria-hidden="true"></div>
+        <div class="relative z-10 max-w-2xl p-gutter-lg lg:p-section flex flex-col items-start gap-gutter-md">
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+            Playlist dành riêng cho bạn
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+            Mỗi khoảnh khắc đều có một giai điệu riêng
+          </p>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="toggleCreateForm()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-gradient-to-r from-primary to-accent text-on-primary font-label hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">playlist_add</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tạo playlist mới</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- E. FORM TẠO PLAYLIST CÁ NHÂN (Ẩn/Hiện khi nhấn Tạo playlist mới) -->
+      <section id="create-playlist-panel" hidden aria-labelledby="heading-create-playlist" class="rounded-xl bg-surface-container border border-primary p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 id="heading-create-playlist" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Tạo playlist cá nhân mới</h2>
+          <button type="button" aria-label="Đóng biểu mẫu" onclick="toggleCreateForm()" class="text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form id="create-playlist-form" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end" onsubmit="handleCreatePlaylist(event)">
+          <label class="md:col-span-4 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Tên playlist</span>
+            <input id="new-playlist-name" type="text" required placeholder="Ví dụ: Đêm Nhạc Chill..." class="w-full rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none">
+          </label>
+          <label class="md:col-span-5 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Mô tả</span>
+            <input id="new-playlist-desc" type="text" required placeholder="Giai điệu nhẹ nhàng cho buổi tối..." class="w-full rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none">
+          </label>
+          <div class="md:col-span-3 flex items-center gap-gutter-sm">
+            <button type="submit" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-10 rounded-full bg-gradient-to-r from-primary to-accent text-on-primary font-label hover:opacity-90 transition duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Lưu playlist</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- C. PLAYLIST THEO TÂM TRẠNG -->
+      <section aria-labelledby="heading-moods" class="flex flex-col gap-gutter-md">
+        <h2 id="heading-moods" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Playlist theo tâm trạng</h2>
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Lọc playlist theo tâm trạng">
+          <button type="button" onclick="selectMood(this, &#39;Tất cả&#39;)" aria-pressed="true" class="mood-chip inline-flex items-center px-gutter-md py-gutter-xs min-h-10 rounded-full bg-gradient-to-r from-primary to-accent text-on-primary font-label transition duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tất cả</span>
+          </button>
+          <button type="button" onclick="selectMood(this, &#39;Happy&#39;)" aria-pressed="false" class="mood-chip inline-flex items-center px-gutter-md py-gutter-xs min-h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label hover:border-accent transition duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Happy</span>
+          </button>
+          <button type="button" onclick="selectMood(this, &#39;Sad&#39;)" aria-pressed="false" class="mood-chip inline-flex items-center px-gutter-md py-gutter-xs min-h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label hover:border-accent transition duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Sad</span>
+          </button>
+          <button type="button" onclick="selectMood(this, &#39;Relax&#39;)" aria-pressed="false" class="mood-chip inline-flex items-center px-gutter-md py-gutter-xs min-h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label hover:border-accent transition duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Relax</span>
+          </button>
+          <button type="button" onclick="selectMood(this, &#39;Focus&#39;)" aria-pressed="false" class="mood-chip inline-flex items-center px-gutter-md py-gutter-xs min-h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label hover:border-accent transition duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Focus</span>
+          </button>
+          <button type="button" onclick="selectMood(this, &#39;Energetic&#39;)" aria-pressed="false" class="mood-chip inline-flex items-center px-gutter-md py-gutter-xs min-h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label hover:border-accent transition duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Energetic</span>
+          </button>
+          <button type="button" onclick="selectMood(this, &#39;Romantic&#39;)" aria-pressed="false" class="mood-chip inline-flex items-center px-gutter-md py-gutter-xs min-h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label hover:border-accent transition duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Romantic</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- B. PLAYLIST NỔI BẬT -->
+      <section aria-labelledby="heading-featured-playlists" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 id="heading-featured-playlists" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Playlist nổi bật</h2>
+          <span id="mood-status" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Nhấn vào playlist để xem chi tiết bài hát</span>
+        </div>
+        <div id="playlist-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- D. CHI TIẾT PLAYLIST -->
+      <section id="playlist-detail-section" aria-labelledby="detail-playlist-title" class="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row items-start md:items-end gap-gutter-lg">
+          <img id="detail-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrCua7RGsy0arIUHjxE1guFFQCMY6GtSXEsx-GOysu-CpigFphM8vCgKqNxAUwiISB_gSYgsdJ8sSuRkQ6_33aKmrxz7MhIvOObYCz69L8K5k60q6-0IP2GCXVXlHUbAEWU4xvqePq0bVrMNVZpV0LwuYqmm4KUeOwNmM1vt9A31NMvlVT6HoY4nrzTSbmwTX7--iuKOkm7fVXJHILxgPaRUfRfX3TYreCubq5wygJLL2BFtdrj_I8H5eKTkAA" alt="Ảnh bìa playlist" class="w-44 h-44 rounded-lg object-cover border border-outline-variant shrink-0" data-stitch-original-src="9331776ccc482125===../../images/cover_lofi_nebula.jpg">
+          <div class="flex flex-col gap-gutter-sm flex-1">
+            <span id="detail-mood" class="font-label text-label-sm text-accent uppercase tracking-wider" data-design-text-token="label-sm">RELAX</span>
+            <h2 id="detail-playlist-title" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Chill Vibes</h2>
+            <p id="detail-desc" class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">Nhạc thư giãn nhẹ nhàng giúp giải tỏa căng thẳng sau ngày dài.</p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <span id="detail-count" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 bài hát</span>
+              <button type="button" onclick="playAllFromDetail()" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs min-h-10 rounded-full bg-gradient-to-r from-primary to-accent text-on-primary font-label hover:opacity-90 transition duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Phát tất cả</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <ul id="detail-track-list" class="divide-y divide-outline-variant rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden">
+          <!-- Rendered by JS -->
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- MINI PLAYER BAR -->
+    <div id="mini-player" hidden class="sticky bottom-0 z-40 bg-surface-container border-t border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <img id="player-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDN3f3T-nb3UV7Ri8LPCtzvG9GBJSxyze8FcLpT4rdIj0PoIbfR-c_inyCKzB8NLyBPtZFPaunXOoSEsuDYmtlHQIGSz2mLNRUW4-JP_RJUd3yz_dnw9A5d82_eBDMnpPs-YxlX17Ep7K4U110aXjfDKVBesXdN82kYvsEtFSYsgNHs_DE2SK2XWpifJ3V6lslSf-2dU1OAtikskqXg8UHWo2qlGigGr-_Wig69JLDVpOiC_f3z7s7GS1bscAgZ" alt class="w-12 h-12 rounded-sm object-cover shrink-0" data-stitch-original-src="e29ff4251e8fc5d2===../../images/cover_midnight_orbit.jpg">
+          <div class="flex flex-col min-w-0">
+            <span id="player-title" class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Midnight Orbit</span>
+            <span id="player-artist" class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Luna &amp; The Cosmos</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" aria-label="Bài trước" class="text-on-surface-variant hover:text-on-surface transition duration-state-change">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">skip_previous</span>
+          </button>
+          <button id="player-toggle" type="button" aria-label="Tạm dừng" onclick="togglePlayState()" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-r from-primary to-accent text-on-primary">
+            <span id="player-icon" class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pause</span>
+          </button>
+          <button type="button" aria-label="Bài tiếp theo" class="text-on-surface-variant hover:text-on-surface transition duration-state-change">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">skip_next</span>
+          </button>
+          <span id="player-duration" class="hidden sm:inline font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">03:42</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-surface-container-low border-t border-outline-variant mt-auto">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-sm">
+            <div class="inline-flex items-center gap-gutter-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="footerMeloGrad" x1="4" y1="6" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#8B5CF6"></stop>
+                    <stop offset="100%" stop-color="#22D3EE"></stop>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(-24 24 24)" stroke="#22D3EE" stroke-opacity="0.7" stroke-width="2"></ellipse>
+                <path d="M26 11V29.5C26 32.8137 23.3137 35.5 20 35.5C16.6863 35.5 14 32.8137 14 29.5C14 26.1863 16.6863 23.5 20 23.5C21.21 23.5 22.33 23.86 23.27 24.48V12.5C23.27 11.4 24.1 10.5 25.2 10.5L34.5 8.5C35.3 8.33 36 8.95 36 9.77V14.2C36 14.9 35.5 15.5 34.8 15.65L26 17.5" fill="url(#footerMeloGrad)"></path>
+                <rect x="33" y="21" width="2.4" height="8" rx="1.2" fill="#22D3EE"></rect>
+                <rect x="37.5" y="18" width="2.4" height="14" rx="1.2" fill="#8B5CF6"></rect>
+              </svg>
+              <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">MeloSpace</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Nền tảng âm nhạc trực tuyến hiện đại dành cho thế hệ trẻ yêu khám phá và sáng tạo playlist cá nhân.
+            </p>
+          </div>
+          <ul class="flex flex-wrap items-center gap-gutter-lg">
+            <li><a href="#about" class="font-body text-body-md text-on-surface-variant hover:text-accent transition duration-state-change" data-design-text-token="body-md">Giới thiệu</a></li>
+            <li><a href="#contact" class="font-body text-body-md text-on-surface-variant hover:text-accent transition duration-state-change" data-design-text-token="body-md">Liên hệ</a></li>
+            <li><a href="#terms" class="font-body text-body-md text-on-surface-variant hover:text-accent transition duration-state-change" data-design-text-token="body-md">Điều khoản sử dụng</a></li>
+            <li><a href="#privacy" class="font-body text-body-md text-on-surface-variant hover:text-accent transition duration-state-change" data-design-text-token="body-md">Chính sách bảo mật</a></li>
+          </ul>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="#facebook" aria-label="Facebook MeloSpace" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-accent hover:border-accent transition duration-state-change">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"></path></svg>
+            </a>
+            <a href="#instagram" aria-label="Instagram MeloSpace" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-accent hover:border-accent transition duration-state-change">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg>
+            </a>
+            <a href="#youtube" aria-label="YouTube MeloSpace" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-accent hover:border-accent transition duration-state-change">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.94C17.93 4.8 12 4.8 12 4.8s-5.93 0-7.64.45a2.75 2.75 0 0 0-1.94 1.94C2 8.9 2 12 2 12s0 3.1.42 4.81a2.75 2.75 0 0 0 1.94 1.94c1.71.45 7.64.45 7.64.45s5.93 0 7.64-.45a2.75 2.75 0 0 0 1.94-1.94C22 15.1 22 12 22 12s0-3.1-.42-4.81ZM10 15V9l5.2 3-5.2 3Z"></path></svg>
+            </a>
+          </div>
+        </div>
+        <div class="border-t border-outline-variant pt-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">© 2026 MeloSpace. Bảo lưu mọi quyền.</p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Music is your universe</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="9331776ccc482125===../../images/cover_lofi_nebula.jpg|||9331776ccc482125===../../images/cover_lofi_nebula.jpg|||e29ff4251e8fc5d2===../../images/cover_midnight_orbit.jpg|||3965b2d108889f42===../../images/cover_indie_starlight.jpg|||e29ff4251e8fc5d2===../../images/cover_midnight_orbit.jpg|||e29ff4251e8fc5d2===../../images/cover_midnight_orbit.jpg|||2b035930d2ff3f92===../../images/artist_weeknd.jpg|||8cf5b968f02a3c0e===../../images/cover_neon_pulse.jpg|||8cf5b968f02a3c0e===../../images/cover_neon_pulse.jpg|||8c959a43bd3bd420===../../images/cover_rap_cyber.jpg|||7a571177bdf36020===../../images/artist_taylor.jpg|||7a571177bdf36020===../../images/artist_taylor.jpg|||90171679c798950e===../../images/artist_sontung.jpg|||3965b2d108889f42===../../images/cover_indie_starlight.jpg|||9331776ccc482125===../../images/cover_lofi_nebula.jpg|||3965b2d108889f42===../../images/cover_indie_starlight.jpg|||90171679c798950e===../../images/artist_sontung.jpg|||90171679c798950e===../../images/artist_sontung.jpg|||75e9ac0bceb4c59d===../../images/artist_mono.jpg|||8c959a43bd3bd420===../../images/cover_rap_cyber.jpg|||9331776ccc482125===../../images/cover_lofi_nebula.jpg|||9331776ccc482125===../../images/cover_lofi_nebula.jpg|||e29ff4251e8fc5d2===../../images/cover_midnight_orbit.jpg|||e29ff4251e8fc5d2===../../images/cover_midnight_orbit.jpg|||e29ff4251e8fc5d2===../../images/cover_midnight_orbit.jpg|||e29ff4251e8fc5d2===../../images/cover_midnight_orbit.jpg|||3965b2d108889f42===../../images/cover_indie_starlight.jpg">
+    var isPlaying = true;
+    var activeMood = 'Tất cả';
+    var selectedPlaylistId = 'chill-vibes';
+
+    var DEFAULT_PLAYLISTS = [
+      {
+        id: 'chill-vibes',
+        title: 'Chill Vibes',
+        desc: 'Nhạc thư giãn nhẹ nhàng giúp giải tỏa căng thẳng.',
+        mood: 'Relax',
+        cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCua7RGsy0arIUHjxE1guFFQCMY6GtSXEsx-GOysu-CpigFphM8vCgKqNxAUwiISB_gSYgsdJ8sSuRkQ6_33aKmrxz7MhIvOObYCz69L8K5k60q6-0IP2GCXVXlHUbAEWU4xvqePq0bVrMNVZpV0LwuYqmm4KUeOwNmM1vt9A31NMvlVT6HoY4nrzTSbmwTX7--iuKOkm7fVXJHILxgPaRUfRfX3TYreCubq5wygJLL2BFtdrj_I8H5eKTkAA',
+        tracks: [
+          { title: 'Đêm Mưa Tinh Tú', artist: 'Melo Beats', duration: '02:54', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCua7RGsy0arIUHjxE1guFFQCMY6GtSXEsx-GOysu-CpigFphM8vCgKqNxAUwiISB_gSYgsdJ8sSuRkQ6_33aKmrxz7MhIvOObYCz69L8K5k60q6-0IP2GCXVXlHUbAEWU4xvqePq0bVrMNVZpV0LwuYqmm4KUeOwNmM1vt9A31NMvlVT6HoY4nrzTSbmwTX7--iuKOkm7fVXJHILxgPaRUfRfX3TYreCubq5wygJLL2BFtdrj_I8H5eKTkAA' },
+          { title: 'Midnight Orbit', artist: 'Luna & The Cosmos', duration: '03:42', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrDN3f3T-nb3UV7Ri8LPCtzvG9GBJSxyze8FcLpT4rdIj0PoIbfR-c_inyCKzB8NLyBPtZFPaunXOoSEsuDYmtlHQIGSz2mLNRUW4-JP_RJUd3yz_dnw9A5d82_eBDMnpPs-YxlX17Ep7K4U110aXjfDKVBesXdN82kYvsEtFSYsgNHs_DE2SK2XWpifJ3V6lslSf-2dU1OAtikskqXg8UHWo2qlGigGr-_Wig69JLDVpOiC_f3z7s7GS1bscAgZ' },
+          { title: 'Ánh Sao Và Bầu Trời', artist: 'T.R.I', duration: '04:21', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCqEaDrYehA8ihHhDFDHa53m5IrQD84loMV3UxdX8WIHIXNL49z0lOrZEe0qJOBMgr76E5WDFQGDAIXgqfN6LAXM9LiBx_hqXJQ3mVIsggdXejUj9tt_-p_1gE7x_29KGb5Yc68_aLRFgNX22-1LtYIl6amNMOwW6XoZjcQxWiMxaONt4AOsk350tLAq5ergTDGL2uDw_NOdDDjTn26EyOHUP4bJOOjNHCgQiqpGQ53i0-MJTzM6XDBNPtF1CCHXg' }
+        ]
+      },
+      {
+        id: 'midnight-feeling',
+        title: 'Midnight Feeling',
+        desc: 'Nhạc nghe vào ban đêm sâu lắng và đầy cảm xúc.',
+        mood: 'Sad',
+        cover: 'https://lh3.googleusercontent.com/aida/ALJJyrDN3f3T-nb3UV7Ri8LPCtzvG9GBJSxyze8FcLpT4rdIj0PoIbfR-c_inyCKzB8NLyBPtZFPaunXOoSEsuDYmtlHQIGSz2mLNRUW4-JP_RJUd3yz_dnw9A5d82_eBDMnpPs-YxlX17Ep7K4U110aXjfDKVBesXdN82kYvsEtFSYsgNHs_DE2SK2XWpifJ3V6lslSf-2dU1OAtikskqXg8UHWo2qlGigGr-_Wig69JLDVpOiC_f3z7s7GS1bscAgZ',
+        tracks: [
+          { title: 'Midnight Orbit', artist: 'Luna & The Cosmos', duration: '03:42', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrDN3f3T-nb3UV7Ri8LPCtzvG9GBJSxyze8FcLpT4rdIj0PoIbfR-c_inyCKzB8NLyBPtZFPaunXOoSEsuDYmtlHQIGSz2mLNRUW4-JP_RJUd3yz_dnw9A5d82_eBDMnpPs-YxlX17Ep7K4U110aXjfDKVBesXdN82kYvsEtFSYsgNHs_DE2SK2XWpifJ3V6lslSf-2dU1OAtikskqXg8UHWo2qlGigGr-_Wig69JLDVpOiC_f3z7s7GS1bscAgZ' },
+          { title: 'Blinding Lights', artist: 'The Weeknd', duration: '03:20', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrA9AzyXPjdqDSXXDS6Rwqxn12EwhwS4Ddmq6vBFbqXrv-kNM3WWZlKrOOW-mHo14oOoe8WfOeXfDxVG84Q1FQ13D-DIy26ZrH8MGQNBI73jv6O_hkGRWqcm8qU_74gqGhIHAuQG8xkMTdxFhc4o8LBMXjQEgR41x3H2ESlKRv-yTNXod3D3TBk9FFdZFiNm-sUXfuOjS89hpvHl6cdJP5fSM67P_Ex2jfyJRgul-C-EstGNiKwBBsf4' }
+        ]
+      },
+      {
+        id: 'workout-energy',
+        title: 'Workout Energy',
+        desc: 'Nhạc tập gym bùng nổ nhịp điệu mạnh mẽ.',
+        mood: 'Energetic',
+        cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCtLaJTRiolw84D0IaqFPiR9PmFqIe0AymZ593TD25R2QW-N4xWu_91aF8uAOt06m9Qh-MZ15Ecu1SwBPdOyRb5P5f0wQweC5XvffTSA3-cxAGLNXhEBS0w6MDT9h8iou_nGC944vFOFHnod0pWiddRsZcBhObfZ77GFxaR_Qjys7LmhFPWdLmzNiUktOQVgqn9VgGzbXueBXVrJfVyx3qp9OAs7FTNJospYtp7dLBkr5TVDSXkh0YYHzw',
+        tracks: [
+          { title: 'Neon Pulse', artist: 'KAIRO', duration: '03:18', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCtLaJTRiolw84D0IaqFPiR9PmFqIe0AymZ593TD25R2QW-N4xWu_91aF8uAOt06m9Qh-MZ15Ecu1SwBPdOyRb5P5f0wQweC5XvffTSA3-cxAGLNXhEBS0w6MDT9h8iou_nGC944vFOFHnod0pWiddRsZcBhObfZ77GFxaR_Qjys7LmhFPWdLmzNiUktOQVgqn9VgGzbXueBXVrJfVyx3qp9OAs7FTNJospYtp7dLBkr5TVDSXkh0YYHzw' },
+          { title: 'Ngân Hà Không Ngủ', artist: 'HIEUTHUHAI', duration: '03:09', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCaBHtTFpHZZG8vJhq2bUOagBOD3kkpLKq5A94EmtUgpTCyNThk_k8i-6QrZ7rz8rY4pUGd0VG8SqYgkX_QvuJaTfHwtjYs4vQHsFCedq2v2_qHeEtH3eANY23u9vZ0N-b0AkeZ_bmhRZLerYOSBYQDQdqKI7qG4Iz0jXDevqRnnReYdxqTZoWxlT_5VEqLl6vx8nqKf4fDrjrCcL_k0KY49RJoDS5yCIXBAfXe9jXz99wz_q0-ehHAw_U' }
+        ]
+      },
+      {
+        id: 'love-story',
+        title: 'Love Story',
+        desc: 'Những bản nhạc tình yêu ngọt ngào và lãng mạn.',
+        mood: 'Romantic',
+        cover: 'https://lh3.googleusercontent.com/aida/ALJJyrA21mptZnnLe0E7k4GacZjLX3NVjRXNt6_EGJXokHQr2yOZEpDxFdag8Zf1d7XXfEQUemmxeonIXqg8sWinmJ0CF_4FBnZMLZgE9OrFTKU4LowIrRZG6laRsvc0U3ZxdY-ZvhgBZXdyiOZW8relurw9yptb7D8x2FKsv_WPoFQ5vEfPSIj6DLHYSYncw1YNrMwtcuFlIsC4C1y_cc2MzOYxcuCM9RnnNhvdm7Awlzqj1hfRVldbkVw',
+        tracks: [
+          { title: 'Starlight Acoustic', artist: 'Taylor Swift', duration: '03:52', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrA21mptZnnLe0E7k4GacZjLX3NVjRXNt6_EGJXokHQr2yOZEpDxFdag8Zf1d7XXfEQUemmxeonIXqg8sWinmJ0CF_4FBnZMLZgE9OrFTKU4LowIrRZG6laRsvc0U3ZxdY-ZvhgBZXdyiOZW8relurw9yptb7D8x2FKsv_WPoFQ5vEfPSIj6DLHYSYncw1YNrMwtcuFlIsC4C1y_cc2MzOYxcuCM9RnnNhvdm7Awlzqj1hfRVldbkVw' },
+          { title: 'Đừng Làm Trái Tim Anh Đau', artist: 'Sơn Tùng M-TP', duration: '04:06', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrDQHBShYP0-m1brFpOEYIlk2fGc1h4R-hqJs4xUCBikriMt5-G4Itsq_EizlC50lB5C1V1KYBE-pOyBoYoKVJ9Ts9LMPrVVHqDgMKri4BoT5jQtqf1DYXl9k-WoDU0YukuxRTmj3zhe3VbJg2jt_lhhLaMKc3jfh7HgffRn-UKQkxuLa8mRNq64A5Qh6yeeJdmRgXo8yeCl3HYhdr2r6w0woVXJdtw2v4uLzHSf7E26VKNLrUaONAcZcw' }
+        ]
+      },
+      {
+        id: 'lofi-study',
+        title: 'Lofi Study',
+        desc: 'Nhạc tập trung học tập và làm việc hiệu quả.',
+        mood: 'Focus',
+        cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCqEaDrYehA8ihHhDFDHa53m5IrQD84loMV3UxdX8WIHIXNL49z0lOrZEe0qJOBMgr76E5WDFQGDAIXgqfN6LAXM9LiBx_hqXJQ3mVIsggdXejUj9tt_-p_1gE7x_29KGb5Yc68_aLRFgNX22-1LtYIl6amNMOwW6XoZjcQxWiMxaONt4AOsk350tLAq5ergTDGL2uDw_NOdDDjTn26EyOHUP4bJOOjNHCgQiqpGQ53i0-MJTzM6XDBNPtF1CCHXg',
+        tracks: [
+          { title: 'Đêm Mưa Tinh Tú', artist: 'Melo Beats', duration: '02:54', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCua7RGsy0arIUHjxE1guFFQCMY6GtSXEsx-GOysu-CpigFphM8vCgKqNxAUwiISB_gSYgsdJ8sSuRkQ6_33aKmrxz7MhIvOObYCz69L8K5k60q6-0IP2GCXVXlHUbAEWU4xvqePq0bVrMNVZpV0LwuYqmm4KUeOwNmM1vt9A31NMvlVT6HoY4nrzTSbmwTX7--iuKOkm7fVXJHILxgPaRUfRfX3TYreCubq5wygJLL2BFtdrj_I8H5eKTkAA' },
+          { title: 'Ánh Sao Và Bầu Trời', artist: 'T.R.I', duration: '04:21', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCqEaDrYehA8ihHhDFDHa53m5IrQD84loMV3UxdX8WIHIXNL49z0lOrZEe0qJOBMgr76E5WDFQGDAIXgqfN6LAXM9LiBx_hqXJQ3mVIsggdXejUj9tt_-p_1gE7x_29KGb5Yc68_aLRFgNX22-1LtYIl6amNMOwW6XoZjcQxWiMxaONt4AOsk350tLAq5ergTDGL2uDw_NOdDDjTn26EyOHUP4bJOOjNHCgQiqpGQ53i0-MJTzM6XDBNPtF1CCHXg' }
+        ]
+      },
+      {
+        id: 'vietnamese-hits',
+        title: 'Vietnamese Hits',
+        desc: 'Nhạc Việt nổi bật được yêu thích nhất hiện nay.',
+        mood: 'Happy',
+        cover: 'https://lh3.googleusercontent.com/aida/ALJJyrDQHBShYP0-m1brFpOEYIlk2fGc1h4R-hqJs4xUCBikriMt5-G4Itsq_EizlC50lB5C1V1KYBE-pOyBoYoKVJ9Ts9LMPrVVHqDgMKri4BoT5jQtqf1DYXl9k-WoDU0YukuxRTmj3zhe3VbJg2jt_lhhLaMKc3jfh7HgffRn-UKQkxuLa8mRNq64A5Qh6yeeJdmRgXo8yeCl3HYhdr2r6w0woVXJdtw2v4uLzHSf7E26VKNLrUaONAcZcw',
+        tracks: [
+          { title: 'Đừng Làm Trái Tim Anh Đau', artist: 'Sơn Tùng M-TP', duration: '04:06', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrDQHBShYP0-m1brFpOEYIlk2fGc1h4R-hqJs4xUCBikriMt5-G4Itsq_EizlC50lB5C1V1KYBE-pOyBoYoKVJ9Ts9LMPrVVHqDgMKri4BoT5jQtqf1DYXl9k-WoDU0YukuxRTmj3zhe3VbJg2jt_lhhLaMKc3jfh7HgffRn-UKQkxuLa8mRNq64A5Qh6yeeJdmRgXo8yeCl3HYhdr2r6w0woVXJdtw2v4uLzHSf7E26VKNLrUaONAcZcw' },
+          { title: 'Waiting For You', artist: 'MONO', duration: '04:25', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrBuSmLqppgyVtk5EWgrAXD7Iginn9X5x3cv1UlAi8eyqhEslXCbvZlxf9QnkUir0zIeYIrqQDtwzp_vfvQCH34K8C2qJh7o9BnggjS1sktwL3rj8JRJ1itulUVvLfc-FjC231hu5BwM7WjLz9Z5_AkeFN2A3bOpTmokOY94VedoHSeTBUDxsMRPqZpCGE0ovsYMRgt7CgaG1v7-eDp4v0Xhz70p57wJvMhhMMDVJPTuLNZaTtG6' },
+          { title: 'Ngân Hà Không Ngủ', artist: 'HIEUTHUHAI', duration: '03:09', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCaBHtTFpHZZG8vJhq2bUOagBOD3kkpLKq5A94EmtUgpTCyNThk_k8i-6QrZ7rz8rY4pUGd0VG8SqYgkX_QvuJaTfHwtjYs4vQHsFCedq2v2_qHeEtH3eANY23u9vZ0N-b0AkeZ_bmhRZLerYOSBYQDQdqKI7qG4Iz0jXDevqRnnReYdxqTZoWxlT_5VEqLl6vx8nqKf4fDrjrCcL_k0KY49RJoDS5yCIXBAfXe9jXz99wz_q0-ehHAw_U' }
+        ]
+      }
+    ];
+
+    function safeGetStorage(key, fallback) {
+      try {
+        var raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        window.localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    function getAllPlaylists() {
+      var custom = safeGetStorage('melospace_playlists', []);
+      return custom.concat(DEFAULT_PLAYLISTS);
+    }
+
+    function renderPlaylists(query) {
+      var grid = document.getElementById('playlist-grid');
+      var all = getAllPlaylists();
+      var q = (query || '').trim().toLowerCase();
+
+      var filtered = all.filter(function (pl) {
+        var matchMood = activeMood === 'Tất cả' || pl.mood === activeMood;
+        var matchQuery = !q || pl.title.toLowerCase().indexOf(q) !== -1 || pl.desc.toLowerCase().indexOf(q) !== -1;
+        return matchMood && matchQuery;
+      });
+
+      grid.innerHTML = filtered.map(function (pl) {
+        var count = pl.tracks ? pl.tracks.length : 0;
+        var isSelected = pl.id === selectedPlaylistId;
+        var borderCls = isSelected ? 'border-accent bg-surface-container-high' : 'border-outline-variant bg-surface-container';
+        return '<article role="button" tabindex="0" onclick="openPlaylistDetail(\'' + pl.id + '\')" class="group h-full rounded-lg ' + borderCls + ' border p-gutter-md flex flex-col gap-gutter-sm hover:bg-surface-container-high hover:border-primary transition duration-state-change cursor-pointer">' +
+          '<div class="relative aspect-video w-full rounded-md overflow-hidden bg-surface-container-high">' +
+            '<img src="' + (pl.cover || 'https://lh3.googleusercontent.com/aida/ALJJyrCua7RGsy0arIUHjxE1guFFQCMY6GtSXEsx-GOysu-CpigFphM8vCgKqNxAUwiISB_gSYgsdJ8sSuRkQ6_33aKmrxz7MhIvOObYCz69L8K5k60q6-0IP2GCXVXlHUbAEWU4xvqePq0bVrMNVZpV0LwuYqmm4KUeOwNmM1vt9A31NMvlVT6HoY4nrzTSbmwTX7--iuKOkm7fVXJHILxgPaRUfRfX3TYreCubq5wygJLL2BFtdrj_I8H5eKTkAA') + '" alt="Playlist ' + pl.title + '" class="melo-card-cover w-full h-full object-cover">' +
+            '<span class="absolute bottom-gutter-sm right-gutter-sm w-10 h-10 rounded-full bg-gradient-to-r from-primary to-accent text-on-primary flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-state-change">' +
+              '<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">play_arrow</span>' +
+            '</span>' +
+          '</div>' +
+          '<header class="flex items-start justify-between gap-gutter-sm">' +
+            '<h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">' + pl.title + '</h3>' +
+            '<span class="font-mono text-mono-sm text-accent tabular-nums shrink-0" data-design-text-token="mono-sm">' + count + ' bài</span>' +
+          '</header>' +
+          '<p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">' + pl.desc + '</p>' +
+        '</article>';
+      }).join('');
+    }
+
+    function openPlaylistDetail(id) {
+      selectedPlaylistId = id;
+      var all = getAllPlaylists();
+      var pl = all.find(function (p) { return p.id === id; }) || all[0];
+      if (!pl) return;
+
+      document.getElementById('detail-cover').src = pl.cover || 'https://lh3.googleusercontent.com/aida/ALJJyrCua7RGsy0arIUHjxE1guFFQCMY6GtSXEsx-GOysu-CpigFphM8vCgKqNxAUwiISB_gSYgsdJ8sSuRkQ6_33aKmrxz7MhIvOObYCz69L8K5k60q6-0IP2GCXVXlHUbAEWU4xvqePq0bVrMNVZpV0LwuYqmm4KUeOwNmM1vt9A31NMvlVT6HoY4nrzTSbmwTX7--iuKOkm7fVXJHILxgPaRUfRfX3TYreCubq5wygJLL2BFtdrj_I8H5eKTkAA';
+      document.getElementById('detail-mood').textContent = (pl.mood || 'Cá nhân').toUpperCase();
+      document.getElementById('detail-playlist-title').textContent = pl.title;
+      document.getElementById('detail-desc').textContent = pl.desc;
+      var tracks = pl.tracks && pl.tracks.length ? pl.tracks : [
+        { title: 'Midnight Orbit', artist: 'Luna & The Cosmos', duration: '03:42', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrDN3f3T-nb3UV7Ri8LPCtzvG9GBJSxyze8FcLpT4rdIj0PoIbfR-c_inyCKzB8NLyBPtZFPaunXOoSEsuDYmtlHQIGSz2mLNRUW4-JP_RJUd3yz_dnw9A5d82_eBDMnpPs-YxlX17Ep7K4U110aXjfDKVBesXdN82kYvsEtFSYsgNHs_DE2SK2XWpifJ3V6lslSf-2dU1OAtikskqXg8UHWo2qlGigGr-_Wig69JLDVpOiC_f3z7s7GS1bscAgZ' }
+      ];
+      document.getElementById('detail-count').textContent = tracks.length + ' bài hát';
+
+      var list = document.getElementById('detail-track-list');
+      list.innerHTML = tracks.map(function (t, idx) {
+        return '<li class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm hover:bg-surface-container-high transition duration-state-change">' +
+          '<div class="flex items-center gap-gutter-md min-w-0">' +
+            '<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums w-4 shrink-0" data-design-text-token="mono-sm">' + (idx + 1) + '</span>' +
+            '<img src="' + t.cover + '" alt="" class="w-11 h-11 rounded-sm object-cover shrink-0">' +
+            '<div class="flex flex-col min-w-0">' +
+              '<span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">' + t.title + '</span>' +
+              '<span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">' + t.artist + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flex items-center gap-gutter-md shrink-0">' +
+            '<span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + t.duration + '</span>' +
+            '<button type="button" aria-label="Phát ' + t.title + '" onclick="playTrack(\'' + t.title.replace(/'/g, "\\'") + '\', \'' + t.artist.replace(/'/g, "\\'") + '\', \'' + t.duration + '\', \'' + t.cover + '\')" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high text-accent hover:bg-primary hover:text-on-primary transition duration-state-change">' +
+              '<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">play_arrow</span>' +
+            '</button>' +
+          '</div>' +
+        '</li>';
+      }).join('');
+
+      renderPlaylists(document.getElementById('playlist-search').value);
+    }
+
+    function playAllFromDetail() {
+      var all = getAllPlaylists();
+      var pl = all.find(function (p) { return p.id === selectedPlaylistId; });
+      if (pl && pl.tracks && pl.tracks.length) {
+        var first = pl.tracks[0];
+        playTrack(first.title, first.artist, first.duration, first.cover);
+      } else {
+        playTrack('Midnight Orbit', 'Luna & The Cosmos', '03:42', 'https://lh3.googleusercontent.com/aida/ALJJyrDN3f3T-nb3UV7Ri8LPCtzvG9GBJSxyze8FcLpT4rdIj0PoIbfR-c_inyCKzB8NLyBPtZFPaunXOoSEsuDYmtlHQIGSz2mLNRUW4-JP_RJUd3yz_dnw9A5d82_eBDMnpPs-YxlX17Ep7K4U110aXjfDKVBesXdN82kYvsEtFSYsgNHs_DE2SK2XWpifJ3V6lslSf-2dU1OAtikskqXg8UHWo2qlGigGr-_Wig69JLDVpOiC_f3z7s7GS1bscAgZ');
+      }
+    }
+
+    function selectMood(btn, mood) {
+      activeMood = mood;
+      document.querySelectorAll('.mood-chip').forEach(function (chip) {
+        chip.setAttribute('aria-pressed', 'false');
+        chip.classList.remove('bg-gradient-to-r', 'from-primary', 'to-accent', 'text-on-primary');
+        chip.classList.add('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface');
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.remove('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface');
+      btn.classList.add('bg-gradient-to-r', 'from-primary', 'to-accent', 'text-on-primary');
+      renderPlaylists(document.getElementById('playlist-search').value);
+    }
+
+    function toggleCreateForm() {
+      var panel = document.getElementById('create-playlist-panel');
+      panel.hidden = !panel.hidden;
+    }
+
+    function handleCreatePlaylist(e) {
+      e.preventDefault();
+      var nameInput = document.getElementById('new-playlist-name');
+      var descInput = document.getElementById('new-playlist-desc');
+      var name = nameInput.value.trim();
+      var desc = descInput.value.trim();
+      if (!name) return;
+
+      var newPl = {
+        id: 'user-' + Date.now(),
+        title: name,
+        desc: desc || 'Playlist cá nhân trên MeloSpace',
+        mood: 'Relax',
+        cover: 'https://lh3.googleusercontent.com/aida/ALJJyrDN3f3T-nb3UV7Ri8LPCtzvG9GBJSxyze8FcLpT4rdIj0PoIbfR-c_inyCKzB8NLyBPtZFPaunXOoSEsuDYmtlHQIGSz2mLNRUW4-JP_RJUd3yz_dnw9A5d82_eBDMnpPs-YxlX17Ep7K4U110aXjfDKVBesXdN82kYvsEtFSYsgNHs_DE2SK2XWpifJ3V6lslSf-2dU1OAtikskqXg8UHWo2qlGigGr-_Wig69JLDVpOiC_f3z7s7GS1bscAgZ',
+        tracks: [
+          { title: 'Midnight Orbit', artist: 'Luna & The Cosmos', duration: '03:42', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrDN3f3T-nb3UV7Ri8LPCtzvG9GBJSxyze8FcLpT4rdIj0PoIbfR-c_inyCKzB8NLyBPtZFPaunXOoSEsuDYmtlHQIGSz2mLNRUW4-JP_RJUd3yz_dnw9A5d82_eBDMnpPs-YxlX17Ep7K4U110aXjfDKVBesXdN82kYvsEtFSYsgNHs_DE2SK2XWpifJ3V6lslSf-2dU1OAtikskqXg8UHWo2qlGigGr-_Wig69JLDVpOiC_f3z7s7GS1bscAgZ' },
+          { title: 'Ánh Sao Và Bầu Trời', artist: 'T.R.I', duration: '04:21', cover: 'https://lh3.googleusercontent.com/aida/ALJJyrCqEaDrYehA8ihHhDFDHa53m5IrQD84loMV3UxdX8WIHIXNL49z0lOrZEe0qJOBMgr76E5WDFQGDAIXgqfN6LAXM9LiBx_hqXJQ3mVIsggdXejUj9tt_-p_1gE7x_29KGb5Yc68_aLRFgNX22-1LtYIl6amNMOwW6XoZjcQxWiMxaONt4AOsk350tLAq5ergTDGL2uDw_NOdDDjTn26EyOHUP4bJOOjNHCgQiqpGQ53i0-MJTzM6XDBNPtF1CCHXg' }
+        ]
+      };
+
+      var custom = safeGetStorage('melospace_playlists', []);
+      custom.unshift(newPl);
+      safeSetStorage('melospace_playlists', custom);
+
+      nameInput.value = '';
+      descInput.value = '';
+      document.getElementById('create-playlist-panel').hidden = true;
+      openPlaylistDetail(newPl.id);
+    }
+
+    function playTrack(title, artist, duration, coverSrc) {
+      var player = document.getElementById('mini-player');
+      document.getElementById('player-title').textContent = title;
+      document.getElementById('player-artist').textContent = artist;
+      document.getElementById('player-duration').textContent = duration;
+      document.getElementById('player-cover').src = coverSrc;
+      player.hidden = false;
+      isPlaying = true;
+      document.getElementById('player-icon').textContent = 'pause';
+
+      var history = safeGetStorage('melospace_history', []);
+      history = history.filter(function (item) { return item.title !== title; });
+      history.unshift({ title: title, artist: artist, duration: duration, cover: coverSrc, playedAt: 'Vừa xong' });
+      if (history.length > 20) history = history.slice(0, 20);
+      safeSetStorage('melospace_history', history);
+      safeSetStorage('melospace_last_track', { title: title, artist: artist, duration: duration, cover: coverSrc });
+    }
+
+    function togglePlayState() {
+      isPlaying = !isPlaying;
+      document.getElementById('player-icon').textContent = isPlaying ? 'pause' : 'play_arrow';
+    }
+
+    (function initPlaylistPage() {
+      openPlaylistDetail('chill-vibes');
+      var searchInput = document.getElementById('playlist-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          renderPlaylists(searchInput.value);
+        });
+      }
+      var last = safeGetStorage('melospace_last_track', null);
+      if (last && last.title) {
+        document.getElementById('player-title').textContent = last.title;
+        document.getElementById('player-artist').textContent = last.artist;
+        document.getElementById('player-duration').textContent = last.duration;
+        document.getElementById('player-cover').src = last.cover;
+        document.getElementById('mini-player').hidden = false;
+      }
+    })();
+  </script>
+
+
+</body></html>
