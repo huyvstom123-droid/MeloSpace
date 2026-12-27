@@ -1,0 +1,615 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MeloSpace — Music is your universe</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="25325c7f07653503===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B5CF6',
+        'on-primary': '#0A0F1F',
+        'primary-accessible': '#6D3BD7',
+        'on-primary-accessible': '#FFFFFF',
+        'primary-container': '#23005C',
+        'on-primary-container': '#E9DDFF',
+        'accent': '#22D3EE',
+        'on-accent': '#0B1020',
+        'accent-container': '#00363E',
+        'on-accent-container': '#A2EEFF',
+        'background': '#0B1020',
+        'on-background': '#FFFFFF',
+        'surface': '#0B1020',
+        'on-surface': '#FFFFFF',
+        'surface-container-low': '#101628',
+        'surface-container': '#151C2E',
+        'surface-container-high': '#1E2740',
+        'surface-container-highest': '#283250',
+        'on-surface-variant': '#A1A1AA',
+        'outline': '#414658',
+        'outline-variant': '#262E47',
+        'success': '#34D399',
+        'on-success': '#06281E',
+        'warning': '#FBBF24',
+        'on-warning': '#2C1700',
+        'error': '#FF5449',
+        'on-error': '#2A2A2A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Logo -->
+        <a href="#top" class="inline-flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md" aria-label="MeloSpace Trang chủ">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="38" height="38" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="headerMeloGrad" x1="4" y1="6" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8B5CF6"></stop>
+                <stop offset="100%" stop-color="#22D3EE"></stop>
+              </linearGradient>
+              <linearGradient id="headerOrbitGrad" x1="0" y1="24" x2="48" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.95"></stop>
+                <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.7"></stop>
+                <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.25"></stop>
+              </linearGradient>
+            </defs>
+            <ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(-24 24 24)" stroke="url(#headerOrbitGrad)" stroke-width="2" stroke-linecap="round"></ellipse>
+            <path d="M9 28C9 19.7157 15.7157 13 24 13C30.4 13 35.86 17.01 38.02 22.66" stroke="#8B5CF6" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"></path>
+            <path d="M26 11V29.5C26 32.8137 23.3137 35.5 20 35.5C16.6863 35.5 14 32.8137 14 29.5C14 26.1863 16.6863 23.5 20 23.5C21.21 23.5 22.33 23.86 23.27 24.48V12.5C23.27 11.4 24.1 10.5 25.2 10.5L34.5 8.5C35.3 8.33 36 8.95 36 9.77V14.2C36 14.9 35.5 15.5 34.8 15.65L26 17.5" fill="url(#headerMeloGrad)"></path>
+            <rect x="33" y="21" width="2.4" height="8" rx="1.2" fill="#22D3EE"></rect>
+            <rect x="37.5" y="18" width="2.4" height="14" rx="1.2" fill="#8B5CF6"></rect>
+            <circle cx="42" cy="14" r="2.2" fill="#22D3EE"></circle>
+          </svg>
+          <span class="font-headline text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">Melo<span class="text-accent">Space</span></span>
+        </a>
+
+        <!-- Search Bar -->
+        <div class="order-3 lg:order-2 w-full lg:w-80 xl:w-96">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="block">
+            <span class="sr-only font-label text-label-sm" data-design-text-token="label-sm">Tìm kiếm bài hát, album và nghệ sĩ</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-gutter-md pointer-events-none">search</span>
+              <input id="global-search" type="search" placeholder="Tìm bài hát, album, nghệ sĩ..." class="w-full rounded-full bg-surface-container border border-outline-variant pl-10 pr-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none transition duration-state-change">
+            </div>
+          </label>
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="Điều hướng chính" class="order-2 lg:order-3 hidden md:block">
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex items-center gap-gutter-xs">
+            <li>
+              <a href="#top" aria-current="page" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-accent font-label text-label-lg whitespace-nowrap">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Trang chủ</span>
+              </a>
+            </li>
+            <li>
+              <a href="explore.html" class="px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap transition duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Khám phá</span>
+              </a>
+            </li>
+            <li>
+              <a href="playlist.html" class="px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap transition duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Playlist</span>
+              </a>
+            </li>
+            <li>
+              <a href="library.html" class="px-gutter-md py-gutter-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-lg whitespace-nowrap transition duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Thư viện</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Auth Actions -->
+        <div class="order-2 lg:order-4 flex items-center gap-gutter-sm shrink-0">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-[40px] rounded-full bg-surface-container border border-outline-variant text-on-surface font-label hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition duration-state-change ease-state-change whitespace-nowrap">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Đăng nhập</span>
+          </button>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-[40px] rounded-full bg-gradient-to-r from-primary to-accent text-on-primary font-label hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition duration-state-change ease-state-change whitespace-nowrap">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Đăng ký</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="top" class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-xl flex flex-col gap-section">
+
+      <!-- HERO BANNER -->
+      <section aria-label="Giới thiệu MeloSpace" class="relative rounded-xl overflow-hidden border border-outline-variant bg-surface-container min-h-[380px] lg:min-h-[440px] flex items-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCc7kORh2djj2vjMoRpfnogXYf6sZXQwJ6PMfgZorPufsmNXJsZHPOwH-hYugV0_SJA_tAn7ZwYVvKePrQP5PdtKYCP_n3QueEh1KhTZVqJU-5KycWm1d99N02-6PF8iiQNYiSc8zc68LJF_YlcFk5l1-ZBT4vAD8OplFhMZmlMTTNmtpwFx8QuTt-V7lXsO320mcL_cw6p4v0A1lprHJPEnmCMX1keZ0vkjXqJTwuCiR7buOa2_qj9102pQEI" alt="Nghệ sĩ âm nhạc trong không gian vũ trụ ánh sáng tím và xanh cyan" class="absolute inset-0 w-full h-full object-cover object-center" data-stitch-original-src="bf2b7b56c3ed01d4===../../images/hero_cosmic_artist.jpg">
+        <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/90 to-surface/20" aria-hidden="true"></div>
+        <div class="relative z-10 max-w-xl p-gutter-lg lg:p-section flex flex-col items-start gap-gutter-md">
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+            Music is your universe
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+            Khám phá hàng triệu giai điệu Pop, Rap, R&amp;B, EDM, Lofi và Indie. Lưu giữ bài hát yêu thích và kiến tạo không gian âm nhạc mang đậm dấu ấn của riêng bạn.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#featured" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-gradient-to-r from-primary to-accent text-on-primary font-label hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Khám phá ngay</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="playTrack(&#39;Midnight Orbit&#39;, &#39;Luna &amp; The Cosmos&#39;, &#39;03:42&#39;, &#39;../../images/cover_midnight_orbit.jpg&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label hover:border-accent transition duration-state-change">
+              <span class="material-symbols-outlined text-[20px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_circle</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Nghe bản phối nổi bật</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- THỂ LOẠI ÂM NHẠC PHỔ BIẾN -->
+      <section id="genres" aria-labelledby="heading-genres" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 id="heading-genres" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Thể loại âm nhạc phổ biến</h2>
+          <a href="#featured" class="font-label text-label-lg text-accent hover:underline" data-design-text-token="label-lg">Xem tất cả</a>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Bộ lọc thể loại">
+          <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" onclick="selectGenre(this, &#39;Tất cả&#39;)" class="genre-chip inline-flex items-center px-gutter-md py-gutter-xs min-h-10 rounded-full bg-gradient-to-r from-primary to-accent text-on-primary font-label transition duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tất cả</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" onclick="selectGenre(this, &#39;Pop&#39;)" class="genre-chip inline-flex items-center px-gutter-md py-gutter-xs min-h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label hover:border-accent hover:bg-surface-container-high transition duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Pop</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" onclick="selectGenre(this, &#39;Rap&#39;)" class="genre-chip inline-flex items-center px-gutter-md py-gutter-xs min-h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label hover:border-accent hover:bg-surface-container-high transition duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Rap</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" onclick="selectGenre(this, &#39;R&amp;B&#39;)" class="genre-chip inline-flex items-center px-gutter-md py-gutter-xs min-h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label hover:border-accent hover:bg-surface-container-high transition duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">R&amp;B</span>
+          </button>
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" aria-pressed="false" type="button" onclick="selectGenre(this, &#39;EDM&#39;)" class="genre-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label hover:border-accent hover:bg-surface-container-high transition duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-accent" aria-hidden="true">graphic_eq</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">EDM</span>
+          </button>
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" aria-pressed="false" type="button" onclick="selectGenre(this, &#39;Lofi&#39;)" class="genre-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label hover:border-accent hover:bg-surface-container-high transition duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">nights_stay</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Lofi</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" onclick="selectGenre(this, &#39;Indie&#39;)" class="genre-chip inline-flex items-center px-gutter-md py-gutter-xs min-h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label hover:border-accent hover:bg-surface-container-high transition duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Indie</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" onclick="selectGenre(this, &#39;Acoustic&#39;)" class="genre-chip inline-flex items-center px-gutter-md py-gutter-xs min-h-10 rounded-full bg-surface-container border border-outline-variant text-on-surface font-label hover:border-accent hover:bg-surface-container-high transition duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Acoustic</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- BÀI HÁT NỔI BẬT -->
+      <section id="featured" aria-labelledby="heading-featured" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 id="heading-featured" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Bài hát nổi bật</h2>
+          <span id="genre-status" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Đang hiển thị: Tất cả thể loại</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Track Card 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm hover:bg-surface-container-high hover:border-primary transition duration-state-change">
+            <div class="relative aspect-square w-full rounded-md overflow-hidden bg-surface-container-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDN3f3T-nb3UV7Ri8LPCtzvG9GBJSxyze8FcLpT4rdIj0PoIbfR-c_inyCKzB8NLyBPtZFPaunXOoSEsuDYmtlHQIGSz2mLNRUW4-JP_RJUd3yz_dnw9A5d82_eBDMnpPs-YxlX17Ep7K4U110aXjfDKVBesXdN82kYvsEtFSYsgNHs_DE2SK2XWpifJ3V6lslSf-2dU1OAtikskqXg8UHWo2qlGigGr-_Wig69JLDVpOiC_f3z7s7GS1bscAgZ" alt="Ảnh bìa Midnight Orbit" class="w-full h-full object-cover" data-stitch-original-src="e29ff4251e8fc5d2===../../images/cover_midnight_orbit.jpg">
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Phát Midnight Orbit" onclick="playTrack(&#39;Midnight Orbit&#39;, &#39;Luna &amp; The Cosmos&#39;, &#39;03:42&#39;, &#39;../../images/cover_midnight_orbit.jpg&#39;)" class="absolute bottom-gutter-sm right-gutter-sm w-11 h-11 rounded-full bg-gradient-to-r from-primary to-accent text-on-primary flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition duration-state-change">
+                <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              </button>
+            </div>
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Midnight Orbit</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Luna &amp; The Cosmos</p>
+              </div>
+              <button type="button" aria-label="Yêu thích Midnight Orbit" onclick="toggleHeart(this)" class="text-on-surface-variant hover:text-accent transition duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+              </button>
+            </header>
+            <div class="mt-auto flex items-center justify-between pt-gutter-xs">
+              <span class="font-label text-label-sm text-accent" data-design-text-token="label-sm">Pop • R&amp;B</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">03:42</span>
+            </div>
+          </article>
+
+          <!-- Track Card 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm hover:bg-surface-container-high hover:border-primary transition duration-state-change">
+            <div class="relative aspect-square w-full rounded-md overflow-hidden bg-surface-container-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtLaJTRiolw84D0IaqFPiR9PmFqIe0AymZ593TD25R2QW-N4xWu_91aF8uAOt06m9Qh-MZ15Ecu1SwBPdOyRb5P5f0wQweC5XvffTSA3-cxAGLNXhEBS0w6MDT9h8iou_nGC944vFOFHnod0pWiddRsZcBhObfZ77GFxaR_Qjys7LmhFPWdLmzNiUktOQVgqn9VgGzbXueBXVrJfVyx3qp9OAs7FTNJospYtp7dLBkr5TVDSXkh0YYHzw" alt="Ảnh bìa Neon Pulse" class="w-full h-full object-cover" data-stitch-original-src="8cf5b968f02a3c0e===../../images/cover_neon_pulse.jpg">
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Phát Neon Pulse" onclick="playTrack(&#39;Neon Pulse&#39;, &#39;KAIRO&#39;, &#39;03:18&#39;, &#39;../../images/cover_neon_pulse.jpg&#39;)" class="absolute bottom-gutter-sm right-gutter-sm w-11 h-11 rounded-full bg-gradient-to-r from-primary to-accent text-on-primary flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition duration-state-change">
+                <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              </button>
+            </div>
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Neon Pulse</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">KAIRO</p>
+              </div>
+              <button type="button" aria-label="Yêu thích Neon Pulse" onclick="toggleHeart(this)" class="text-on-surface-variant hover:text-accent transition duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+              </button>
+            </header>
+            <div class="mt-auto flex items-center justify-between pt-gutter-xs">
+              <span class="font-label text-label-sm text-accent" data-design-text-token="label-sm">EDM</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">03:18</span>
+            </div>
+          </article>
+
+          <!-- Track Card 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm hover:bg-surface-container-high hover:border-primary transition duration-state-change">
+            <div class="relative aspect-square w-full rounded-md overflow-hidden bg-surface-container-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCqEaDrYehA8ihHhDFDHa53m5IrQD84loMV3UxdX8WIHIXNL49z0lOrZEe0qJOBMgr76E5WDFQGDAIXgqfN6LAXM9LiBx_hqXJQ3mVIsggdXejUj9tt_-p_1gE7x_29KGb5Yc68_aLRFgNX22-1LtYIl6amNMOwW6XoZjcQxWiMxaONt4AOsk350tLAq5ergTDGL2uDw_NOdDDjTn26EyOHUP4bJOOjNHCgQiqpGQ53i0-MJTzM6XDBNPtF1CCHXg" alt="Ảnh bìa Ánh Sao Và Bầu Trời" class="w-full h-full object-cover" data-stitch-original-src="3965b2d108889f42===../../images/cover_indie_starlight.jpg">
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Phát Ánh Sao Và Bầu Trời" onclick="playTrack(&#39;Ánh Sao Và Bầu Trời&#39;, &#39;T.R.I&#39;, &#39;04:21&#39;, &#39;../../images/cover_indie_starlight.jpg&#39;)" class="absolute bottom-gutter-sm right-gutter-sm w-11 h-11 rounded-full bg-gradient-to-r from-primary to-accent text-on-primary flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition duration-state-change">
+                <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              </button>
+            </div>
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ánh Sao Và Bầu Trời</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">T.R.I</p>
+              </div>
+              <button type="button" aria-label="Yêu thích Ánh Sao Và Bầu Trời" onclick="toggleHeart(this)" class="text-accent transition duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+              </button>
+            </header>
+            <div class="mt-auto flex items-center justify-between pt-gutter-xs">
+              <span class="font-label text-label-sm text-accent" data-design-text-token="label-sm">Indie</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">04:21</span>
+            </div>
+          </article>
+
+          <!-- Track Card 4 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm hover:bg-surface-container-high hover:border-primary transition duration-state-change">
+            <div class="relative aspect-square w-full rounded-md overflow-hidden bg-surface-container-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaBHtTFpHZZG8vJhq2bUOagBOD3kkpLKq5A94EmtUgpTCyNThk_k8i-6QrZ7rz8rY4pUGd0VG8SqYgkX_QvuJaTfHwtjYs4vQHsFCedq2v2_qHeEtH3eANY23u9vZ0N-b0AkeZ_bmhRZLerYOSBYQDQdqKI7qG4Iz0jXDevqRnnReYdxqTZoWxlT_5VEqLl6vx8nqKf4fDrjrCcL_k0KY49RJoDS5yCIXBAfXe9jXz99wz_q0-ehHAw_U" alt="Ảnh bìa Ngân Hà Không Ngủ" class="w-full h-full object-cover" data-stitch-original-src="8c959a43bd3bd420===../../images/cover_rap_cyber.jpg">
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Phát Ngân Hà Không Ngủ" onclick="playTrack(&#39;Ngân Hà Không Ngủ&#39;, &#39;HIEUTHUHAI&#39;, &#39;03:09&#39;, &#39;../../images/cover_rap_cyber.jpg&#39;)" class="absolute bottom-gutter-sm right-gutter-sm w-11 h-11 rounded-full bg-gradient-to-r from-primary to-accent text-on-primary flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition duration-state-change">
+                <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              </button>
+            </div>
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ngân Hà Không Ngủ</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">HIEUTHUHAI</p>
+              </div>
+              <button type="button" aria-label="Yêu thích Ngân Hà Không Ngủ" onclick="toggleHeart(this)" class="text-on-surface-variant hover:text-accent transition duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+              </button>
+            </header>
+            <div class="mt-auto flex items-center justify-between pt-gutter-xs">
+              <span class="font-label text-label-sm text-accent" data-design-text-token="label-sm">Rap • Hip-Hop</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">03:09</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PLAYLIST ĐƯỢC ĐỀ XUẤT & BÀI HÁT THỊNH HÀNH -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Playlist được đề xuất (7 cols) -->
+        <section id="playlists" aria-labelledby="heading-playlists" class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <h2 id="heading-playlists" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Playlist được đề xuất</h2>
+            <a href="#playlists" class="font-label text-label-lg text-accent hover:underline" data-design-text-token="label-lg">Khám phá thêm</a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Playlist 1 -->
+            <a href="#playlist-lofi" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm hover:bg-surface-container-high hover:border-primary transition duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <div class="relative aspect-square w-full rounded-md bg-surface-container-high overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCua7RGsy0arIUHjxE1guFFQCMY6GtSXEsx-GOysu-CpigFphM8vCgKqNxAUwiISB_gSYgsdJ8sSuRkQ6_33aKmrxz7MhIvOObYCz69L8K5k60q6-0IP2GCXVXlHUbAEWU4xvqePq0bVrMNVZpV0LwuYqmm4KUeOwNmM1vt9A31NMvlVT6HoY4nrzTSbmwTX7--iuKOkm7fVXJHILxgPaRUfRfX3TYreCubq5wygJLL2BFtdrj_I8H5eKTkAA" alt="Ảnh bìa playlist Lofi Vũ Trụ" class="w-full h-full object-cover" data-stitch-original-src="9331776ccc482125===../../images/cover_lofi_nebula.jpg">
+                <span class="absolute bottom-gutter-sm right-gutter-sm w-10 h-10 rounded-full bg-gradient-to-r from-primary to-accent text-on-primary flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                </span>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Lofi Vũ Trụ</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">32 bài hát • Chill &amp; Focus</p>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Nhạc không lời nhẹ nhàng giúp tập trung sâu và thư giãn.</p>
+              </div>
+            </a>
+
+            <!-- Playlist 2 -->
+            <a href="#playlist-edm" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-lg bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm hover:bg-surface-container-high hover:border-primary transition duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <div class="relative aspect-square w-full rounded-md bg-surface-container-high overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtLaJTRiolw84D0IaqFPiR9PmFqIe0AymZ593TD25R2QW-N4xWu_91aF8uAOt06m9Qh-MZ15Ecu1SwBPdOyRb5P5f0wQweC5XvffTSA3-cxAGLNXhEBS0w6MDT9h8iou_nGC944vFOFHnod0pWiddRsZcBhObfZ77GFxaR_Qjys7LmhFPWdLmzNiUktOQVgqn9VgGzbXueBXVrJfVyx3qp9OAs7FTNJospYtp7dLBkr5TVDSXkh0YYHzw" alt="Ảnh bìa playlist Neon Nights" class="w-full h-full object-cover" data-stitch-original-src="8cf5b968f02a3c0e===../../images/cover_neon_pulse.jpg">
+                <span class="absolute bottom-gutter-sm right-gutter-sm w-10 h-10 rounded-full bg-gradient-to-r from-primary to-accent text-on-primary flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                </span>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Neon Nights Mix</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">24 bài hát • EDM &amp; Pop</p>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Giai điệu điện tử bùng nổ cho những buổi tối đầy năng lượng.</p>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Bài hát thịnh hành (5 cols) -->
+        <section id="trending" aria-labelledby="heading-trending" class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <h2 id="heading-trending" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Bài hát thịnh hành</h2>
+            <span class="font-label text-label-sm text-accent" data-design-text-token="label-sm">Top 5 Hôm Nay</span>
+          </div>
+
+          <ul data-component-id="list-trailing-action" data-component-type="list" data-component-variant="with-trailing-action" class="divide-y divide-outline-variant rounded-lg bg-surface-container border border-outline-variant overflow-hidden">
+            <li class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm hover:bg-surface-container-high transition duration-state-change">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="font-mono text-mono-sm text-accent tabular-nums w-4 shrink-0" data-design-text-token="mono-sm">1</span>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDN3f3T-nb3UV7Ri8LPCtzvG9GBJSxyze8FcLpT4rdIj0PoIbfR-c_inyCKzB8NLyBPtZFPaunXOoSEsuDYmtlHQIGSz2mLNRUW4-JP_RJUd3yz_dnw9A5d82_eBDMnpPs-YxlX17Ep7K4U110aXjfDKVBesXdN82kYvsEtFSYsgNHs_DE2SK2XWpifJ3V6lslSf-2dU1OAtikskqXg8UHWo2qlGigGr-_Wig69JLDVpOiC_f3z7s7GS1bscAgZ" alt class="w-11 h-11 rounded-sm object-cover shrink-0" data-stitch-original-src="e29ff4251e8fc5d2===../../images/cover_midnight_orbit.jpg">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Midnight Orbit</span>
+                  <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Luna &amp; The Cosmos • 03:42</span>
+                </div>
+              </div>
+              <button type="button" aria-label="Phát Midnight Orbit" onclick="playTrack(&#39;Midnight Orbit&#39;, &#39;Luna &amp; The Cosmos&#39;, &#39;03:42&#39;, &#39;../../images/cover_midnight_orbit.jpg&#39;)" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high text-accent hover:bg-primary hover:text-on-primary transition duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              </button>
+            </li>
+
+            <li class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm hover:bg-surface-container-high transition duration-state-change">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums w-4 shrink-0" data-design-text-token="mono-sm">2</span>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaBHtTFpHZZG8vJhq2bUOagBOD3kkpLKq5A94EmtUgpTCyNThk_k8i-6QrZ7rz8rY4pUGd0VG8SqYgkX_QvuJaTfHwtjYs4vQHsFCedq2v2_qHeEtH3eANY23u9vZ0N-b0AkeZ_bmhRZLerYOSBYQDQdqKI7qG4Iz0jXDevqRnnReYdxqTZoWxlT_5VEqLl6vx8nqKf4fDrjrCcL_k0KY49RJoDS5yCIXBAfXe9jXz99wz_q0-ehHAw_U" alt class="w-11 h-11 rounded-sm object-cover shrink-0" data-stitch-original-src="8c959a43bd3bd420===../../images/cover_rap_cyber.jpg">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Ngân Hà Không Ngủ</span>
+                  <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">HIEUTHUHAI • 03:09</span>
+                </div>
+              </div>
+              <button type="button" aria-label="Phát Ngân Hà Không Ngủ" onclick="playTrack(&#39;Ngân Hà Không Ngủ&#39;, &#39;HIEUTHUHAI&#39;, &#39;03:09&#39;, &#39;../../images/cover_rap_cyber.jpg&#39;)" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high text-accent hover:bg-primary hover:text-on-primary transition duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              </button>
+            </li>
+
+            <li class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm hover:bg-surface-container-high transition duration-state-change">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums w-4 shrink-0" data-design-text-token="mono-sm">3</span>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCqEaDrYehA8ihHhDFDHa53m5IrQD84loMV3UxdX8WIHIXNL49z0lOrZEe0qJOBMgr76E5WDFQGDAIXgqfN6LAXM9LiBx_hqXJQ3mVIsggdXejUj9tt_-p_1gE7x_29KGb5Yc68_aLRFgNX22-1LtYIl6amNMOwW6XoZjcQxWiMxaONt4AOsk350tLAq5ergTDGL2uDw_NOdDDjTn26EyOHUP4bJOOjNHCgQiqpGQ53i0-MJTzM6XDBNPtF1CCHXg" alt class="w-11 h-11 rounded-sm object-cover shrink-0" data-stitch-original-src="3965b2d108889f42===../../images/cover_indie_starlight.jpg">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Ánh Sao Và Bầu Trời</span>
+                  <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">T.R.I • 04:21</span>
+                </div>
+              </div>
+              <button type="button" aria-label="Phát Ánh Sao Và Bầu Trời" onclick="playTrack(&#39;Ánh Sao Và Bầu Trời&#39;, &#39;T.R.I&#39;, &#39;04:21&#39;, &#39;../../images/cover_indie_starlight.jpg&#39;)" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high text-accent hover:bg-primary hover:text-on-primary transition duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              </button>
+            </li>
+
+            <li class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm hover:bg-surface-container-high transition duration-state-change">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums w-4 shrink-0" data-design-text-token="mono-sm">4</span>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtLaJTRiolw84D0IaqFPiR9PmFqIe0AymZ593TD25R2QW-N4xWu_91aF8uAOt06m9Qh-MZ15Ecu1SwBPdOyRb5P5f0wQweC5XvffTSA3-cxAGLNXhEBS0w6MDT9h8iou_nGC944vFOFHnod0pWiddRsZcBhObfZ77GFxaR_Qjys7LmhFPWdLmzNiUktOQVgqn9VgGzbXueBXVrJfVyx3qp9OAs7FTNJospYtp7dLBkr5TVDSXkh0YYHzw" alt class="w-11 h-11 rounded-sm object-cover shrink-0" data-stitch-original-src="8cf5b968f02a3c0e===../../images/cover_neon_pulse.jpg">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Neon Pulse</span>
+                  <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">KAIRO • 03:18</span>
+                </div>
+              </div>
+              <button type="button" aria-label="Phát Neon Pulse" onclick="playTrack(&#39;Neon Pulse&#39;, &#39;KAIRO&#39;, &#39;03:18&#39;, &#39;../../images/cover_neon_pulse.jpg&#39;)" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high text-accent hover:bg-primary hover:text-on-primary transition duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              </button>
+            </li>
+
+            <li class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm hover:bg-surface-container-high transition duration-state-change">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums w-4 shrink-0" data-design-text-token="mono-sm">5</span>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCua7RGsy0arIUHjxE1guFFQCMY6GtSXEsx-GOysu-CpigFphM8vCgKqNxAUwiISB_gSYgsdJ8sSuRkQ6_33aKmrxz7MhIvOObYCz69L8K5k60q6-0IP2GCXVXlHUbAEWU4xvqePq0bVrMNVZpV0LwuYqmm4KUeOwNmM1vt9A31NMvlVT6HoY4nrzTSbmwTX7--iuKOkm7fVXJHILxgPaRUfRfX3TYreCubq5wygJLL2BFtdrj_I8H5eKTkAA" alt class="w-11 h-11 rounded-sm object-cover shrink-0" data-stitch-original-src="9331776ccc482125===../../images/cover_lofi_nebula.jpg">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Đêm Mưa Tinh Tú</span>
+                  <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Melo Beats • 02:54</span>
+                </div>
+              </div>
+              <button type="button" aria-label="Phát Đêm Mưa Tinh Tú" onclick="playTrack(&#39;Đêm Mưa Tinh Tú&#39;, &#39;Melo Beats&#39;, &#39;02:54&#39;, &#39;../../images/cover_lofi_nebula.jpg&#39;)" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high text-accent hover:bg-primary hover:text-on-primary transition duration-state-change shrink-0">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              </button>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- MINI PLAYER BAR (Interactive) -->
+    <div id="mini-player" hidden class="sticky bottom-0 z-40 bg-surface-container border-t border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <img id="player-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDN3f3T-nb3UV7Ri8LPCtzvG9GBJSxyze8FcLpT4rdIj0PoIbfR-c_inyCKzB8NLyBPtZFPaunXOoSEsuDYmtlHQIGSz2mLNRUW4-JP_RJUd3yz_dnw9A5d82_eBDMnpPs-YxlX17Ep7K4U110aXjfDKVBesXdN82kYvsEtFSYsgNHs_DE2SK2XWpifJ3V6lslSf-2dU1OAtikskqXg8UHWo2qlGigGr-_Wig69JLDVpOiC_f3z7s7GS1bscAgZ" alt class="w-12 h-12 rounded-sm object-cover shrink-0" data-stitch-original-src="e29ff4251e8fc5d2===../../images/cover_midnight_orbit.jpg">
+          <div class="flex flex-col min-w-0">
+            <span id="player-title" class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Midnight Orbit</span>
+            <span id="player-artist" class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Luna &amp; The Cosmos</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" aria-label="Bài trước" class="text-on-surface-variant hover:text-on-surface transition duration-state-change">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">skip_previous</span>
+          </button>
+          <button id="player-toggle" type="button" aria-label="Tạm dừng" onclick="togglePlayState()" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-r from-primary to-accent text-on-primary">
+            <span id="player-icon" class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pause</span>
+          </button>
+          <button type="button" aria-label="Bài tiếp theo" class="text-on-surface-variant hover:text-on-surface transition duration-state-change">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">skip_next</span>
+          </button>
+          <span id="player-duration" class="hidden sm:inline font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">03:42</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-surface-container-low border-t border-outline-variant mt-auto">
+      <div class="max-w-[1280px] mx-auto px-gutter-md lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <!-- Brand -->
+          <div class="flex flex-col gap-gutter-sm max-w-sm">
+            <div class="inline-flex items-center gap-gutter-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="footerMeloGrad" x1="4" y1="6" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#8B5CF6"></stop>
+                    <stop offset="100%" stop-color="#22D3EE"></stop>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="24" cy="24" rx="21" ry="9" transform="rotate(-24 24 24)" stroke="#22D3EE" stroke-opacity="0.7" stroke-width="2"></ellipse>
+                <path d="M26 11V29.5C26 32.8137 23.3137 35.5 20 35.5C16.6863 35.5 14 32.8137 14 29.5C14 26.1863 16.6863 23.5 20 23.5C21.21 23.5 22.33 23.86 23.27 24.48V12.5C23.27 11.4 24.1 10.5 25.2 10.5L34.5 8.5C35.3 8.33 36 8.95 36 9.77V14.2C36 14.9 35.5 15.5 34.8 15.65L26 17.5" fill="url(#footerMeloGrad)"></path>
+                <rect x="33" y="21" width="2.4" height="8" rx="1.2" fill="#22D3EE"></rect>
+                <rect x="37.5" y="18" width="2.4" height="14" rx="1.2" fill="#8B5CF6"></rect>
+              </svg>
+              <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">MeloSpace</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Nền tảng âm nhạc trực tuyến hiện đại dành cho thế hệ trẻ yêu khám phá và sáng tạo playlist cá nhân.
+            </p>
+          </div>
+
+          <!-- Links -->
+          <ul class="flex flex-wrap items-center gap-gutter-lg">
+            <li><a href="#about" class="font-body text-body-md text-on-surface-variant hover:text-accent transition duration-state-change" data-design-text-token="body-md">Giới thiệu</a></li>
+            <li><a href="#contact" class="font-body text-body-md text-on-surface-variant hover:text-accent transition duration-state-change" data-design-text-token="body-md">Liên hệ</a></li>
+            <li><a href="#terms" class="font-body text-body-md text-on-surface-variant hover:text-accent transition duration-state-change" data-design-text-token="body-md">Điều khoản sử dụng</a></li>
+            <li><a href="#privacy" class="font-body text-body-md text-on-surface-variant hover:text-accent transition duration-state-change" data-design-text-token="body-md">Chính sách bảo mật</a></li>
+          </ul>
+
+          <!-- Social Icons -->
+          <div class="flex items-center gap-gutter-sm">
+            <a href="#facebook" aria-label="Facebook MeloSpace" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-accent hover:border-accent transition duration-state-change">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"></path></svg>
+            </a>
+            <a href="#instagram" aria-label="Instagram MeloSpace" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-accent hover:border-accent transition duration-state-change">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg>
+            </a>
+            <a href="#youtube" aria-label="YouTube MeloSpace" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-accent hover:border-accent transition duration-state-change">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.94C17.93 4.8 12 4.8 12 4.8s-5.93 0-7.64.45a2.75 2.75 0 0 0-1.94 1.94C2 8.9 2 12 2 12s0 3.1.42 4.81a2.75 2.75 0 0 0 1.94 1.94c1.71.45 7.64.45 7.64.45s5.93 0 7.64-.45a2.75 2.75 0 0 0 1.94-1.94C22 15.1 22 12 22 12s0-3.1-.42-4.81ZM10 15V9l5.2 3-5.2 3Z"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="border-t border-outline-variant pt-gutter-md flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">© 2026 MeloSpace. Bảo lưu mọi quyền.</p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Music is your universe</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    var isPlaying = true;
+
+    function selectGenre(btn, genreName) {
+      var chips = document.querySelectorAll('.genre-chip');
+      chips.forEach(function (chip) {
+        chip.setAttribute('aria-pressed', 'false');
+        chip.classList.remove('bg-gradient-to-r', 'from-primary', 'to-accent', 'text-on-primary');
+        chip.classList.add('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface');
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.remove('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface');
+      btn.classList.add('bg-gradient-to-r', 'from-primary', 'to-accent', 'text-on-primary');
+
+      var statusEl = document.getElementById('genre-status');
+      if (statusEl) {
+        statusEl.textContent = genreName === 'Tất cả' ? 'Đang hiển thị: Tất cả thể loại' : 'Thể loại đang chọn: ' + genreName;
+      }
+    }
+
+    function toggleHeart(btn) {
+      var icon = btn.querySelector('.material-symbols-outlined');
+      var isFav = btn.classList.contains('text-accent');
+      if (isFav) {
+        btn.classList.remove('text-accent');
+        btn.classList.add('text-on-surface-variant');
+        icon.style.fontVariationSettings = "'FILL' 0";
+      } else {
+        btn.classList.remove('text-on-surface-variant');
+        btn.classList.add('text-accent');
+        icon.style.fontVariationSettings = "'FILL' 1";
+      }
+    }
+
+    function playTrack(title, artist, duration, coverSrc) {
+      var player = document.getElementById('mini-player');
+      document.getElementById('player-title').textContent = title;
+      document.getElementById('player-artist').textContent = artist;
+      document.getElementById('player-duration').textContent = duration;
+      document.getElementById('player-cover').src = coverSrc;
+      player.hidden = false;
+      isPlaying = true;
+      document.getElementById('player-icon').textContent = 'pause';
+    }
+
+    function togglePlayState() {
+      isPlaying = !isPlaying;
+      document.getElementById('player-icon').textContent = isPlaying ? 'pause' : 'play_arrow';
+    }
+  </script>
+
+
+</body></html>
